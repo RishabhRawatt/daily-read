@@ -72,7 +72,7 @@ python -m http.server -d site 8000     # then open http://localhost:8000
 - **Scheduled runs can start 5-30 minutes late.** If you read at 6 AM, schedule it earlier.
 - **The 60-day rule:** GitHub pauses scheduled workflows in repos with no activity for 60 days. The workflow commits a tiny `.last-run` file each scheduled run to prevent that.
 - **Full articles** come from clean text extraction. Some sites (paywalls, heavy JavaScript) will not extract; those items just show the summary and link.
-- **The word game** accepts any five letters as a guess (no dictionary check) and saves progress in the browser. If your Boox browser clears site data, progress resets.
+- **The word game** is a no-animation, black-and-white Wordle-style puzzle with on-screen and physical-keyboard controls. It accepts any five letters as a guess (no dictionary check), follows the edition's India date, and saves progress in the browser. If your Boox browser clears site data, progress resets.
 - **Reddit and Hacker News content is user-written and unverified.** The Strange corner is labelled for that reason.
 - This build was tested here with simulated responses, because the build environment could not reach the real sites. Your first real run on GitHub is the true test; check the footer for any source that failed and tell me.
 

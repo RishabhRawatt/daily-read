@@ -8,71 +8,80 @@
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 36em; padding: 14px 18px 60px; background: #fff; color: #000;
-         font-family: Georgia, "Noto Serif", "Droid Serif", serif; font-size: 21px; line-height: 1.55; }
-  a { color: #000; text-decoration: underline; text-underline-offset: 3px; }
-  h1 { font-size: 1.7em; line-height: 1.2; margin: .2em 0 .1em; }
-  h2 { font-size: 1.35em; margin: 0 0 .2em; border-bottom: 3px solid #000; padding-bottom: .15em; }
-  h3 { font-size: 1.05em; margin: 0 0 .1em; line-height: 1.3; }
+  body { margin: 0 auto; max-width: 38em; padding: 14px 18px 48px; background: #fff; color: #000;
+         font-family: Georgia, "Noto Serif", "Droid Serif", serif; font-size: 20px; line-height: 1.6; }
+  a { color: #000; text-decoration: underline; }
+  a:focus { outline: 3px solid #000; outline-offset: 3px; }
+  h1 { font-size: 1.7em; line-height: 1.2; margin: .15em 0; }
+  h2 { font-size: 1.3em; line-height: 1.25; margin: 0 0 .35em; border-bottom: 2px solid #000; padding-bottom: .15em; }
+  h3 { font-size: 1em; margin: .8em 0 .2em; }
   .meta { font-size: .78em; color: #222; margin: 0 0 .25em; }
-  .lead { font-size: .95em; margin: .3em 0 1em; }
-  section { margin: 1.6em 0 0; padding-top: .4em; }
-  article { padding: .7em 0; border-bottom: 1px solid #999; }
+  .lead { margin: .35em 0 .7em; }
+  .actions { margin: .6em 0 1.2em; }
+  .actions a { display: inline-block; margin: 0 .4em .4em 0; border: 1px solid #000; padding: .3em .55em;
+               font-size: .85em; font-weight: bold; text-decoration: none; }
+  section { margin: 1.5em 0 0; padding-top: .2em; }
+  article { padding: .65em 0; border-bottom: 1px solid #999; }
   article:last-child { border-bottom: 0; }
   article p { margin: .25em 0; }
   img { display: block; width: 100%; height: auto; margin: .5em 0; border: 1px solid #000; }
-  nav.toc { margin-top: 1.6em; }
-  nav.toc ol { margin: .3em 0 0; padding-left: 1.3em; }
-  nav.toc li { margin: .15em 0; padding: .15em 0; }
-  nav.toc .mins { font-size: .8em; }
-  .pager { display: flex; gap: 10px; margin-top: 1em; }
-  .pager a { flex: 1; text-align: center; border: 2px solid #000; padding: .6em .3em; text-decoration: none;
-             font-weight: bold; font-size: .85em; }
+  .headlines { margin: .2em 0; padding-left: 1.3em; }
+  .headlines li { margin: .2em 0; }
+  nav.toc { margin-top: 1.3em; }
+  nav.toc ol { margin: .1em 0 .7em; padding-left: 1.4em; }
+  nav.toc li { margin: .1em 0; }
+  .mins { font-size: .78em; white-space: nowrap; }
+  .pager { margin-top: 1em; border-top: 1px solid #999; padding-top: .6em; }
+  .pager a { display: inline-block; margin: 0 .8em .2em 0; font-size: .85em; }
   details { margin: .5em 0; border: 1px solid #000; padding: .3em .6em; }
   summary { font-weight: bold; padding: .4em 0; cursor: pointer; }
   details p { margin: .6em 0; }
-  .note { font-size: .8em; border-left: 4px solid #000; padding-left: .6em; margin: .5em 0; }
-  .play a.big { display: block; text-align: center; border: 3px solid #000; padding: .9em; font-weight: bold;
-                font-size: 1.1em; text-decoration: none; margin-top: .6em; }
-  ul.glance { padding-left: 1.2em; margin: .3em 0; }
-  ul.glance li { margin: .3em 0; }
-  footer { margin-top: 2em; font-size: .78em; border-top: 3px solid #000; padding-top: .6em; }
+  .note { font-size: .82em; border-left: 3px solid #000; padding-left: .6em; margin: .5em 0; }
+  .play a.big { display: block; text-align: center; border: 2px solid #000; padding: .65em;
+                font-weight: bold; text-decoration: none; margin-top: .6em; }
+  footer { margin-top: 2em; font-size: .78em; border-top: 2px solid #000; padding-top: .6em; }
 </style>
 </head>
 <body>
 <header id="top">
-  <p class="meta">DAY READ · built {{ built_at }}</p>
+  <p class="meta">DAY READ · {{ built_at }} · DAILY EDITION</p>
   <h1>{{ date_long }}</h1>
-  <p class="lead">About {{ total_minutes }} minutes of reading.
-     {% if weather %}<br>{{ weather }}{% endif %}</p>
-  <p><a href="dayread.epub">Download as EPUB (offline)</a></p>
+  <p class="lead">About {{ total_minutes }} minutes of reading.{% if weather %}<br>{{ weather }}{% endif %}</p>
+  <p class="actions">
+    <a href="#contents">Browse contents</a>
+    <a href="game.html">Play the daily word game</a>
+    <a href="dayread.epub">Download EPUB</a>
+  </p>
 </header>
 
 {% if glance %}
-<section id="glance">
-  <h2>Today at a glance</h2>
-  <ul class="glance">
+<section id="headlines">
+  <h2>Today's headlines</h2>
+  <ol class="headlines">
   {% for g in glance %}<li><a href="#{{ g.anchor }}">{{ g.title }}</a></li>{% endfor %}
-  </ul>
+  </ol>
 </section>
 {% endif %}
 
-<nav class="toc" aria-label="Contents">
-  <h2>Contents</h2>
-  <ol>
-  {% for s in sections %}
-    <li><a href="#{{ s.id }}">{{ s.title }}</a> <span class="mins">· {{ s.minutes }} min</span></li>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>In this edition</h2>
+  {% for group_title, group_ids in [('Read', ['india', 'world', 'tech']), ('Explore', ['curious', 'rabbit']), ('Make & play', ['creative', 'play'])] %}
+    <h3>{{ group_title }}</h3>
+    <ol>
+    {% for s in sections if s.id in group_ids %}
+      <li><a href="#{{ s.id }}">{{ s.title }}</a> <span class="mins">· {{ s.minutes }} min</span></li>
+    {% endfor %}
+    </ol>
   {% endfor %}
-  </ol>
 </nav>
 
 {% for s in sections %}
 <section id="{{ s.id }}"{% if s.play %} class="play"{% endif %}>
-  <h2>{{ s.title }}{% if not s.play %} <span class="mins" style="font-weight:normal;font-size:.6em">· {{ s.minutes }} min</span>{% endif %}</h2>
+  <h2>{{ s.title }}{% if not s.play %} <span class="mins">· {{ s.minutes }} min</span>{% endif %}</h2>
   {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
 
   {% if s.play %}
-    <p>A new five-letter word every day. No timer, no animation.</p>
+    <p>A quiet five-letter puzzle: six guesses, no timer, and no animation.</p>
     <a class="big" href="game.html">Play today's word game</a>
   {% elif not s["items"] %}
     <p class="note">Nothing loaded for this section today.</p>
@@ -95,7 +104,7 @@
   {% endfor %}
 
   <div class="pager">
-    <a href="#top">Top</a>
+    <a href="#contents">Contents</a>
     {% if not loop.last %}<a href="#{{ sections[loop.index].id }}">Next: {{ sections[loop.index].title.split(':')[0] }}</a>{% endif %}
   </div>
 </section>

@@ -483,7 +483,12 @@ def render_html(ctx):
     (SITE / "index.html").write_text(env.get_template("index.html.j2").render(**ctx), encoding="utf-8")
 
     wl = json.loads((ROOT / "words.json").read_text())
-    game = env.get_template("game.html.j2").render(answers=wl, epoch=dt.date(2026, 1, 1).toordinal(), **ctx)
+    game = env.get_template("game.html.j2").render(
+        answers=wl,
+        epoch=dt.date(2026, 1, 1).toordinal(),
+        game_day=TODAY.toordinal(),
+        **ctx,
+    )
     (SITE / "game.html").write_text(game, encoding="utf-8")
 
 

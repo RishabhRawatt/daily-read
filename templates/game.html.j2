@@ -37,9 +37,9 @@
 <p><a href="index.html">&larr; Back to Day Read</a></p>
 <h1>Word of the day</h1>
 <p style="margin:.2em 0;font-size:.8em">Guess the five-letter word in six tries. Puzzle #<span id="num"></span>.</p>
-<div id="msg"></div>
-<div id="board"></div>
-<div id="kb"></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="board" aria-label="Your guesses"></div>
+<div id="kb" aria-label="Letter keyboard"></div>
 <p class="legend"><b class="h">A</b> right place &nbsp; <b class="n">A</b> wrong place &nbsp; <b style="border-color:#888;color:#666;text-decoration:line-through">A</b> not in word</p>
 <p class="legend">A new puzzle appears each day. Any five letters are accepted as a guess.</p>
 
@@ -47,8 +47,7 @@
 (function () {
   var ANSWERS = {{ answers | tojson }};
   var EPOCH = {{ epoch }};            // day number of 2026-01-01
-  var now = new Date();
-  var today = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000) + 719163; // proleptic ordinal
+  var today = {{ game_day }};         // use the edition date, not the reader's local clock
   var idx = ((today - EPOCH) % ANSWERS.length + ANSWERS.length) % ANSWERS.length;
   // fixed shuffle so the order is not alphabetical
   var order = ANSWERS.map(function (_, i) { return i; });
@@ -93,9 +92,9 @@
     rows.forEach(function (row) {
       k += '<div class="krow">';
       row.split('').forEach(function (ch) {
-        if (ch === '#') k += '<button class="k wide" data-k="ENTER">Enter</button>';
-        else if (ch === '<') k += '<button class="k wide" data-k="BACK">Del</button>';
-        else k += '<button class="k ' + (keyState[ch] || '') + '" data-k="' + ch + '">' + ch + '</button>';
+        if (ch === '#') k += '<button type="button" class="k wide" data-k="ENTER">Enter</button>';
+        else if (ch === '<') k += '<button type="button" class="k wide" data-k="BACK">Del</button>';
+        else k += '<button type="button" class="k ' + (keyState[ch] || '') + '" data-k="' + ch + '">' + ch + '</button>';
       });
       k += '</div>';
     });
