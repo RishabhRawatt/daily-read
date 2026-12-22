@@ -32,7 +32,7 @@ jobs:
 
       - name: Build the edition
         env:
-          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}   # optional; DEMO_KEY is empty
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}   # optional; DEMO_KEY is used if empty
         run: python build.py
 
       - name: Keep-alive commit (stops GitHub pausing the schedule after 60 idle days)
